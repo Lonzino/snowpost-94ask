@@ -34,11 +34,11 @@ CSS = """
 html,body{margin:0;min-height:100%;background:var(--night);color:var(--snow)}
 body{word-break:keep-all;overflow-wrap:anywhere;font:17px/1.65 "Gowun Dodum",system-ui,-apple-system,sans-serif;background:radial-gradient(120% 80% at 50% 0%,var(--night2),var(--night) 70%);min-height:100svh;overflow-x:hidden}
 h1,.no,.big{font-family:"Gowun Batang",serif}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--dx,20px),105svh,0)}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
-main{position:relative;max-width:460px;margin:0 auto;padding:44px 22px 56px;text-align:center}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:44px 22px 56px;text-align:center}
 .wing{width:84px;color:var(--gold);display:block;margin:0 auto 10px}
 .series{font-size:14px;letter-spacing:.18em;color:var(--gold)}
 .no{font-size:20px;margin-top:4px;color:var(--mute)}

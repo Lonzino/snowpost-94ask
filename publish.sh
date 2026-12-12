@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 수호천사 근무일지: 녹음·영상을 그날 페이지에 넣고 올린다. 주소와 QR은 그대로다.
+# 수호천사의 목소리: 녹음·영상을 그날 페이지에 넣고 올린다. 주소와 QR은 그대로다.
 # 쓰는 법:
 #   ./publish.sh <칸번호> <파일 경로>        예) ./publish.sh 10 ~/Downloads/녹음.m4a   (목소리: m4a·mp3·wav·aac / 영상: mov·mp4)
 #   ./publish.sh <칸번호> <유튜브 주소>      예) ./publish.sh 24 https://youtu.be/abcd   (유튜브 '일부 공개'로 올린 경우)

@@ -107,7 +107,7 @@ def media_block(day, folder):
     if yid:
         wide = "" if "shorts" in day.get("youtube", "") else "wide"
         return (f'<iframe class="{wide}" src="https://www.youtube-nocookie.com/embed/{yid}?rel=0&playsinline=1" '
-                'title="보고 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'), True
+                'title="천사 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'), True
     for name, kind in (("media.mp4", "video"), ("media.m4a", "audio"), ("media.mp3", "audio")):
         p = folder / name
         if p.exists():
@@ -131,7 +131,7 @@ def build():
         past_html = ""
         if past:
             items = "".join(f'<li data-open="{x["date"]}"><a href="../{x["slug"]}/">{html.escape(x["no"])} · {html.escape(x["title"])}</a></li>' for x in past)
-            past_html = f'<nav class="past" aria-label="지난 보고">지난 보고 다시 듣기<ul>{items}</ul></nav>'
+            past_html = f'<nav class="past" aria-label="지난 목소리">지난 목소리 다시 듣기<ul>{items}</ul></nav>'
         body = f"""
 <body data-open="{d['date']}">
 <div class="snow" aria-hidden="true"></div>
@@ -142,14 +142,14 @@ def build():
   <h1>{html.escape(d['title'])}</h1>
   <div class="date">{kdate(d['date'])} · {d['box']}번 칸</div>
   <section id="early" hidden>
-    <p class="line">이 보고는 아직 봉인돼 있어.</p>
+    <p class="line">이 목소리는 아직 봉인돼 있어.</p>
     <div class="box"><p class="big"><span id="left">?</span>밤 남았어</p>
     <p class="mute">{kdate(d['date'])}에 같은 QR을 다시 찍어 줘.</p></div>
   </section>
   <section id="content">
     <p class="line">{html.escape(d['line'])}</p>
     <div class="box">{block}</div>
-    <p class="mission"><b>오늘의 미션</b>{html.escape(d['mission'])}</p>
+    <p class="mission"><b>들은 다음에</b>{html.escape(d['mission'])}</p>
     {past_html}
   </section>
   <footer>from. 너의 수호천사</footer>

@@ -1,4 +1,4 @@
-# 수호천사 근무일지 QR 페이지
+# 수호천사의 목소리 QR 페이지
 
 1. 녹음(또는 영상)을 폰에서 맥으로 옮긴다(에어드롭 → ~/Downloads).
 2. 터미널에서 이 폴더로 가서(`cd ~/rang/notes/life/advent/v02_20261212/qr-site`): `./publish.sh 10 ~/Downloads/녹음.m4a` (10 = 칸 번호, 영상이면 .mov, 유튜브 일부 공개면 주소)

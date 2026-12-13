@@ -1,0 +1,37 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '4 15 * * *'    # 한국 00:04 — 그날 칸 열기
+    - cron: '34 15 * * *'   # 한국 00:34 — 혹시 늦거나 빠졌을 때
+    - cron: '4 21 * * *'    # 한국 06:04 — 한 번 더
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        env:
+          VAULT_KEY: ${{ secrets.VAULT_KEY }}
+        run: |
+          printf '%s' "$VAULT_KEY" > "$RUNNER_TEMP/k"
+          python3 build.py --out _site --key "$RUNNER_TEMP/k"
+          rm -f "$RUNNER_TEMP/k"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
